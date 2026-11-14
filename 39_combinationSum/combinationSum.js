@@ -1,34 +1,19 @@
-/**
- * @param {number[]} candidates
- * @param {number} target
- * @return {number[][]}
- */
-
-var combinationSum = function (candidates, target) {
-  let id = 0;
-  let tempArray = [];
-  let result = [];
-
-  const backtracking = (id, target, tempArray) => {
-    if (target === 0) {
-      result.push([...tempArray]);
-      return;
-    }
-
-    if (target < 0) return;
-
-    for (let i = id; i < candidates.length; i++) {
-      tempArray.push(candidates[i]);
-      backtracking(i, target - candidates[i], tempArray);
-      tempArray.pop();
-    }
-  };
-
-  backtracking(id, target, tempArray);
-  return result;
+function combinationSum(candidates: number[], target: number): number[][] {
+    let ans = [];
+    let cur = [];
+    backtrack(candidates, target, ans, cur, 0);
+    return ans;
 };
 
-var candidates = [2, 3, 5];
-var target = 8;
-
-combinationSum(candidates, target);
+const backtrack = (candidates, target, ans, cur, index) => {
+    if(target === 0) {
+        ans.push([...cur])
+    } else if (target < 0 || index >= candidates.length) {
+        return ;
+    } else {
+        cur.push(cur[index]);
+        backtrack(candidates, target - candidates[index], ans, cur, index);
+        cur.pop();
+        backtrack(candidates, target, ans, cur, index + 1)
+    }
+}
