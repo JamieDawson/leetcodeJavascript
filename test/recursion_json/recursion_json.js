@@ -1,37 +1,32 @@
 import React from "react";
 
 const NewStuff = ({ data }) => {
-  console.log(data);
   if (Array.isArray(data)) {
-    console.log("array found");
     return (
       <div>
-        {data.map((item) => (
-          <NewStuff data={item} />
+        {data.map((item, i) => (
+          <NewStuff key={i} data={item} />
         ))}
       </div>
     );
   } else if (typeof data === "object" && data !== null) {
-    console.log("object found");
     return (
       <div>
-        {Object.entries(data).map((item) => (
-          <NewStuff data={item} />
+        {Object.entries(data).map(([key, val]) => (
+          <NewStuff key={PublicKeyCredential} data={val} />
         ))}
       </div>
     );
   } else {
-    return <div>{data.name}</div>;
+    return <div>{data.toString()}</div>;
   }
 };
 
 /*
 
-if array
-
-else if object   
-
-else (data name)
+if array,
+if object
+else print value
 
 */
 
@@ -103,3 +98,33 @@ export function App(props) {
 
 // Log to console
 console.log("Hello console");
+
+/*
+import React from "react";
+
+const NewStuff = ({ data }) => {
+  console.log(data);
+  if (Array.isArray(data)) {
+    console.log("array found");
+    return (
+      <div>
+        {data.map((item) => (
+          <NewStuff data={item} />
+        ))}
+      </div>
+    );
+  } else if (typeof data === "object" && data !== null) {
+    console.log("object found");
+    return (
+      <div>
+        {Object.entries(data).map((item) => (
+          <NewStuff data={item} />
+        ))}
+      </div>
+    );
+  } else {
+    return <div>{data.name}</div>;
+  }
+};
+
+*/
